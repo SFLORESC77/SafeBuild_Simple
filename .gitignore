@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+datos/
+resultados/
+capturas/
+modelos/*.pt
+*.pt

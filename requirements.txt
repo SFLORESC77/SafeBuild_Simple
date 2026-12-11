@@ -1,0 +1,5 @@
+# SafeBuild AI (version simple)
+# Instalar con:  pip install -r requirements.txt
+# 'ultralytics' ya instala PyTorch, OpenCV, NumPy y Pandas; en Windows trae la version de CPU.
+ultralytics>=8.4.0
+matplotlib>=3.5
