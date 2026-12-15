@@ -1,0 +1,97 @@
+{
+  "global": {
+    "precision": 0.8172,
+    "recall": 0.0527,
+    "mAP50": 0.0606,
+    "mAP50-95": 0.0223
+  },
+  "helmet_y_no_helmet": {
+    "helmet": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "mAP50": 0.0116,
+      "mAP50-95": 0.0061
+    },
+    "no_helmet": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0
+    }
+  },
+  "por_clase": {
+    "helmet": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "mAP50": 0.0116,
+      "mAP50-95": 0.0061
+    },
+    "gloves": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0
+    },
+    "vest": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "mAP50": 0.0001,
+      "mAP50-95": 0.0
+    },
+    "boots": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "mAP50": 0.0012,
+      "mAP50-95": 0.0004
+    },
+    "goggles": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0
+    },
+    "Person": {
+      "precision": 0.8061,
+      "recall": 0.632,
+      "mAP50": 0.7095,
+      "mAP50-95": 0.2602
+    },
+    "no_helmet": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0
+    },
+    "no_goggle": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0
+    },
+    "no_gloves": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0
+    },
+    "no_boots": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0
+    },
+    "forklift": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "mAP50": 0.0006,
+      "mAP50-95": 0.0003
+    },
+    "no_vest": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "mAP50": 0.004,
+      "mAP50-95": 0.0011
+    }
+  },
+  "nota": "Medido sobre el conjunto de validacion del dataset publico; no es una prueba en obra real."
+}

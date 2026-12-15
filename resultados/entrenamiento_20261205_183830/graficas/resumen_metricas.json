@@ -1,0 +1,97 @@
+{
+  "global": {
+    "precision": 0.6133,
+    "recall": 0.4365,
+    "mAP50": 0.4328,
+    "mAP50-95": 0.268
+  },
+  "helmet_y_no_helmet": {
+    "helmet": {
+      "precision": 0.7383,
+      "recall": 0.585,
+      "mAP50": 0.6044,
+      "mAP50-95": 0.4307
+    },
+    "no_helmet": {
+      "precision": 0.7205,
+      "recall": 0.3575,
+      "mAP50": 0.3718,
+      "mAP50-95": 0.14
+    }
+  },
+  "por_clase": {
+    "helmet": {
+      "precision": 0.7383,
+      "recall": 0.585,
+      "mAP50": 0.6044,
+      "mAP50-95": 0.4307
+    },
+    "gloves": {
+      "precision": 0.5788,
+      "recall": 0.5092,
+      "mAP50": 0.5073,
+      "mAP50-95": 0.2935
+    },
+    "vest": {
+      "precision": 0.7472,
+      "recall": 0.6259,
+      "mAP50": 0.6599,
+      "mAP50-95": 0.473
+    },
+    "boots": {
+      "precision": 0.5322,
+      "recall": 0.5094,
+      "mAP50": 0.4594,
+      "mAP50-95": 0.2927
+    },
+    "goggles": {
+      "precision": 0.2677,
+      "recall": 0.1727,
+      "mAP50": 0.1736,
+      "mAP50-95": 0.0433
+    },
+    "Person": {
+      "precision": 0.7457,
+      "recall": 0.8378,
+      "mAP50": 0.8463,
+      "mAP50-95": 0.6311
+    },
+    "no_helmet": {
+      "precision": 0.7205,
+      "recall": 0.3575,
+      "mAP50": 0.3718,
+      "mAP50-95": 0.14
+    },
+    "no_goggle": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0
+    },
+    "no_gloves": {
+      "precision": 0.4656,
+      "recall": 0.0788,
+      "mAP50": 0.1145,
+      "mAP50-95": 0.0575
+    },
+    "no_boots": {
+      "precision": 0.3482,
+      "recall": 0.3332,
+      "mAP50": 0.2539,
+      "mAP50-95": 0.1468
+    },
+    "forklift": {
+      "precision": 0.5634,
+      "recall": 0.7534,
+      "mAP50": 0.7142,
+      "mAP50-95": 0.4303
+    },
+    "no_vest": {
+      "precision": 0.6518,
+      "recall": 0.4752,
+      "mAP50": 0.4878,
+      "mAP50-95": 0.2772
+    }
+  },
+  "nota": "Medido sobre el conjunto de validacion del dataset publico; no es una prueba en obra real."
+}

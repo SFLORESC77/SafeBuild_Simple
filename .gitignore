@@ -1,7 +1,7 @@
 .venv/
 __pycache__/
 datos/
-resultados/
-capturas/
+#resultados/
+#capturas/
 modelos/*.pt
 *.pt

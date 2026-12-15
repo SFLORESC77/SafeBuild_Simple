@@ -1,0 +1,97 @@
+{
+  "global": {
+    "precision": 0.702,
+    "recall": 0.4856,
+    "mAP50": 0.4996,
+    "mAP50-95": 0.3101
+  },
+  "helmet_y_no_helmet": {
+    "helmet": {
+      "precision": 0.8549,
+      "recall": 0.6215,
+      "mAP50": 0.6423,
+      "mAP50-95": 0.4555
+    },
+    "no_helmet": {
+      "precision": 0.7689,
+      "recall": 0.3904,
+      "mAP50": 0.4145,
+      "mAP50-95": 0.1901
+    }
+  },
+  "por_clase": {
+    "helmet": {
+      "precision": 0.8549,
+      "recall": 0.6215,
+      "mAP50": 0.6423,
+      "mAP50-95": 0.4555
+    },
+    "gloves": {
+      "precision": 0.6631,
+      "recall": 0.5322,
+      "mAP50": 0.5739,
+      "mAP50-95": 0.3297
+    },
+    "vest": {
+      "precision": 0.8078,
+      "recall": 0.7147,
+      "mAP50": 0.7342,
+      "mAP50-95": 0.523
+    },
+    "boots": {
+      "precision": 0.5837,
+      "recall": 0.5156,
+      "mAP50": 0.5061,
+      "mAP50-95": 0.3268
+    },
+    "goggles": {
+      "precision": 0.4148,
+      "recall": 0.2601,
+      "mAP50": 0.2577,
+      "mAP50-95": 0.0613
+    },
+    "Person": {
+      "precision": 0.7651,
+      "recall": 0.826,
+      "mAP50": 0.8432,
+      "mAP50-95": 0.6287
+    },
+    "no_helmet": {
+      "precision": 0.7689,
+      "recall": 0.3904,
+      "mAP50": 0.4145,
+      "mAP50-95": 0.1901
+    },
+    "no_goggle": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "mAP50": 0.0001,
+      "mAP50-95": 0.0
+    },
+    "no_gloves": {
+      "precision": 0.6471,
+      "recall": 0.2266,
+      "mAP50": 0.3104,
+      "mAP50-95": 0.1668
+    },
+    "no_boots": {
+      "precision": 0.5088,
+      "recall": 0.4655,
+      "mAP50": 0.3978,
+      "mAP50-95": 0.236
+    },
+    "forklift": {
+      "precision": 0.6478,
+      "recall": 0.7671,
+      "mAP50": 0.7654,
+      "mAP50-95": 0.4737
+    },
+    "no_vest": {
+      "precision": 0.762,
+      "recall": 0.5077,
+      "mAP50": 0.5498,
+      "mAP50-95": 0.3298
+    }
+  },
+  "nota": "Medido sobre el conjunto de validacion del dataset publico; no es una prueba en obra real."
+}
