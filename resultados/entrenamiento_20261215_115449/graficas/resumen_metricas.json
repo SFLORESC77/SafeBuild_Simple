@@ -1,0 +1,97 @@
+{
+  "global": {
+    "precision": 0.7557,
+    "recall": 0.521,
+    "mAP50": 0.5466,
+    "mAP50-95": 0.3438
+  },
+  "helmet_y_no_helmet": {
+    "helmet": {
+      "precision": 0.8222,
+      "recall": 0.6224,
+      "mAP50": 0.6517,
+      "mAP50-95": 0.4736
+    },
+    "no_helmet": {
+      "precision": 0.7782,
+      "recall": 0.3911,
+      "mAP50": 0.4361,
+      "mAP50-95": 0.2158
+    }
+  },
+  "por_clase": {
+    "helmet": {
+      "precision": 0.8222,
+      "recall": 0.6224,
+      "mAP50": 0.6517,
+      "mAP50-95": 0.4736
+    },
+    "gloves": {
+      "precision": 0.7116,
+      "recall": 0.5433,
+      "mAP50": 0.6132,
+      "mAP50-95": 0.3716
+    },
+    "vest": {
+      "precision": 0.8963,
+      "recall": 0.7765,
+      "mAP50": 0.8172,
+      "mAP50-95": 0.576
+    },
+    "boots": {
+      "precision": 0.6637,
+      "recall": 0.5343,
+      "mAP50": 0.5589,
+      "mAP50-95": 0.3561
+    },
+    "goggles": {
+      "precision": 0.5217,
+      "recall": 0.4101,
+      "mAP50": 0.3847,
+      "mAP50-95": 0.1056
+    },
+    "Person": {
+      "precision": 0.8327,
+      "recall": 0.8212,
+      "mAP50": 0.8462,
+      "mAP50-95": 0.648
+    },
+    "no_helmet": {
+      "precision": 0.7782,
+      "recall": 0.3911,
+      "mAP50": 0.4361,
+      "mAP50-95": 0.2158
+    },
+    "no_goggle": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "mAP50": 0.005,
+      "mAP50-95": 0.0018
+    },
+    "no_gloves": {
+      "precision": 0.7261,
+      "recall": 0.2743,
+      "mAP50": 0.3604,
+      "mAP50-95": 0.1912
+    },
+    "no_boots": {
+      "precision": 0.5702,
+      "recall": 0.5281,
+      "mAP50": 0.5202,
+      "mAP50-95": 0.3144
+    },
+    "forklift": {
+      "precision": 0.7012,
+      "recall": 0.8082,
+      "mAP50": 0.7805,
+      "mAP50-95": 0.5138
+    },
+    "no_vest": {
+      "precision": 0.8442,
+      "recall": 0.542,
+      "mAP50": 0.5855,
+      "mAP50-95": 0.3579
+    }
+  },
+  "nota": "Medido sobre el conjunto de validacion del dataset publico; no es una prueba en obra real."
+}

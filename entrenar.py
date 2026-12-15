@@ -51,7 +51,7 @@ NOMBRES_CLASES = ["helmet", "gloves", "vest", "boots", "goggles", "Person",
 CLASES_INTERES = ("helmet", "no_helmet")
 
 # Valores de entrenamiento pensados para una laptop SOLO CON CPU
-EPOCAS = 30        # vueltas completas al dataset (mas epocas = mas tiempo)
+EPOCAS = 60        # vueltas completas al dataset (mas epocas = mas tiempo)
 IMGSZ = 416        # tamano de imagen (320 = mas rapido, 640 = mas preciso y mas lento)
 BATCH = 8          # imagenes por paso; baja a 4 si te quedas sin memoria RAM
 PACIENCIA = 10     # se detiene si no mejora en tantas epocas
