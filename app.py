@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import os
 import queue
 import sys
@@ -752,6 +753,7 @@ class VisorImagen(tk.Frame):
         super().__init__(master, bg=C[clave_marco])
         self.clave_marco, self.clave_visor, self.radio = clave_marco, clave_visor, radio
         self.texto = texto
+        self.llenar = False   # True = la imagen cubre todo el marco (recorta lo que sobra)
         self._etiqueta = tk.Label(self, bg=C[clave_visor], fg=C["suave"], font=(FUENTE, 11), justify="center", bd=0, compound="center")
         self._etiqueta.place(x=0, y=0, relwidth=1, relheight=1)   # place: la imagen no cambia el tamano del marco
         self._pil: Image.Image | None = None
@@ -781,8 +783,14 @@ class VisorImagen(tk.Frame):
         except AttributeError:   # Pillow muy antiguo: sin esquinas redondeadas
             dibujo.rectangle((0, 0, w - 1, h - 1), fill=C[self.clave_visor])
         if self._pil is not None:
-            escala = min(w / self._pil.width, h / self._pil.height)
-            nuevo = self._pil.resize((max(1, int(self._pil.width * escala)), max(1, int(self._pil.height * escala))), self._filtro)
+            if self.llenar:   # cubre todo el marco y recorta el sobrante (centrado)
+                escala = max(w / self._pil.width, h / self._pil.height)
+                nuevo = self._pil.resize((max(w, math.ceil(self._pil.width * escala)), max(h, math.ceil(self._pil.height * escala))), self._filtro)
+                izq, arriba = (nuevo.width - w) // 2, (nuevo.height - h) // 2
+                nuevo = nuevo.crop((izq, arriba, izq + w, arriba + h))
+            else:             # se ve completa, con franjas oscuras a los lados
+                escala = min(w / self._pil.width, h / self._pil.height)
+                nuevo = self._pil.resize((max(1, int(self._pil.width * escala)), max(1, int(self._pil.height * escala))), self._filtro)
             mascara = Image.new("L", nuevo.size, 0)
             try:
                 ImageDraw.Draw(mascara).rounded_rectangle((0, 0, nuevo.width - 1, nuevo.height - 1), radius=self.radio, fill=255)
@@ -1045,6 +1053,9 @@ class App(tk.Tk):
 
         ctl = Tarjeta(izq)
         ctl.grid(row=3, column=0, sticky="ew")
+        self.ctl = ctl                 # tarjeta de ajustes: empieza oculta para que el video ocupe todo el alto
+        self._ajustes_visibles = False
+        ctl.grid_remove()
         cuerpo = tk.Frame(ctl.interior, bg=C["tarjeta"])
         cuerpo.pack(fill="x", padx=8, pady=8)
         for c in (0, 1):
@@ -1079,44 +1090,49 @@ class App(tk.Tk):
         Interruptor(cuerpo, "Sonido de alerta", self.v_sonido, self._sincronizar_opciones).grid(row=4, column=0, sticky="w", pady=(12, 0))
         Interruptor(cuerpo, "Foto de evidencia en cada alerta", self.v_evidencia, self._sincronizar_opciones).grid(row=4, column=1, sticky="w", pady=(12, 0))
 
+        self.v_llenar = tk.BooleanVar(value=False)
+        Interruptor(cuerpo, "Llenar todo el marco del video (recorta los bordes)", self.v_llenar, self._al_cambiar_llenado).grid(row=5, column=0, columnspan=2, sticky="w", pady=(10, 0))
+
         # ---- columna derecha: botones + contadores
         der = tk.Frame(pagina, bg=C["fondo"], width=290)
         der.grid(row=0, column=1, sticky="ns")
         der.grid_propagate(False)
 
         botones = tk.Frame(der, bg=C["fondo"])
-        botones.pack(fill="x", pady=(0, 10))
+        botones.pack(fill="x", pady=(0, 8))
         botones.columnconfigure((0, 1), weight=1)
-        self.b_iniciar = Boton(botones, "Iniciar detección", self.iniciar, tipo="primario", alto=46)
-        self.b_iniciar.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 8))
-        self.b_detener = Boton(botones, "Detener", self.detener, tipo="peligro", alto=46)
-        self.b_detener.grid(row=1, column=0, columnspan=2, sticky="ew", pady=(0, 8))
+        self.b_iniciar = Boton(botones, "Iniciar", self.iniciar, tipo="primario", alto=42)
+        self.b_iniciar.grid(row=0, column=0, columnspan=2, sticky="ew" )
+        self.b_detener = Boton(botones, "Detener", self.detener, tipo="peligro", alto=42)
+        self.b_detener.grid(row=1, column=0, columnspan=2, sticky="ew", pady=(6, 0))
         self.b_detener.habilitar(False)
-        Boton(botones, "Capturar imagen", self.capturar, alto=38).grid(row=2, column=0, sticky="ew", padx=(0, 4))
-        Boton(botones, "Abrir capturas", lambda: (CARPETA_CAPTURAS.mkdir(exist_ok=True), abrir_carpeta(CARPETA_CAPTURAS)), alto=38).grid(row=2, column=1, sticky="ew", padx=(4, 0))
+        Boton(botones, "Capturar imagen", self.capturar, alto=34).grid(row=2, column=0, sticky="ew", padx=(0, 4), pady=(6, 0))
+        Boton(botones, "Abrir capturas", lambda: (CARPETA_CAPTURAS.mkdir(exist_ok=True), abrir_carpeta(CARPETA_CAPTURAS)), alto=34).grid(row=2, column=1, sticky="ew", padx=(4, 0), pady=(6, 0))
+        self.b_ajustes = Boton(botones, "Mostrar ajustes", self._alternar_ajustes, alto=34)
+        self.b_ajustes.grid(row=3, column=0, columnspan=2, sticky="ew", pady=(6, 0))
 
         t = Tarjeta(der, "EN ESTE CUADRO")
-        t.pack(fill="x", pady=(0, 10))
+        t.pack(fill="x", pady=(0, 8))
         fila = tk.Frame(t.interior, bg=C["tarjeta"])
-        fila.pack(fill="x", padx=8, pady=(0, 8))
+        fila.pack(fill="x", padx=8, pady=(0, 6))
         self.v_casco, self.v_sin = tk.StringVar(value="0"), tk.StringVar(value="0")
         for col, (nombre, var, clave) in enumerate((("Con casco", self.v_casco, "verde"), ("Sin casco", self.v_sin, "rojo"))):
             bloque = tk.Frame(fila, bg=C["tarjeta"])
             bloque.grid(row=0, column=col, sticky="w", padx=(0, 30))
-            tk.Label(bloque, textvariable=var, bg=C["tarjeta"], fg=C[clave], font=(FUENTE, 28, "bold")).pack(anchor="w")
+            tk.Label(bloque, textvariable=var, bg=C["tarjeta"], fg=C[clave], font=(FUENTE, 24, "bold")).pack(anchor="w")
             self._etiqueta(bloque, nombre).pack(anchor="w")
 
         t2 = Tarjeta(der, "SESIÓN")
         t2.pack(fill="x")
         grid = tk.Frame(t2.interior, bg=C["tarjeta"])
-        grid.pack(fill="x", padx=8, pady=(0, 8))
+        grid.pack(fill="x", padx=8, pady=(0, 6))
         self.v_alertas, self.v_tiempo = tk.StringVar(value="0"), tk.StringVar(value="00:00")
         self.v_fps, self.v_ms = tk.StringVar(value="--"), tk.StringVar(value="--")
         datos = (("Alertas confirmadas", self.v_alertas, 0, 0), ("Tiempo", self.v_tiempo, 0, 1),
                  ("FPS", self.v_fps, 1, 0), ("Inferencia (ms)", self.v_ms, 1, 1))
         for nombre, var, r, c in datos:
             b = tk.Frame(grid, bg=C["tarjeta"])
-            b.grid(row=r, column=c, sticky="w", padx=(0, 16), pady=(4, 0))
+            b.grid(row=r, column=c, sticky="w", padx=(0, 16), pady=(2, 0))
             tk.Label(b, textvariable=var, bg=C["tarjeta"], fg=C["texto"], font=(FUENTE, 16, "bold")).pack(anchor="w")
             self._etiqueta(b, nombre).pack(anchor="w")
 
@@ -1204,6 +1220,19 @@ class App(tk.Tk):
         titulo("Personalización")
         texto(f"Logo de la universidad: guarda un PNG en {RUTA_LOGO} (opcional: {RUTA_LOGO_OSCURO.name} para el modo oscuro).")
 
+    def _al_cambiar_llenado(self) -> None:
+        self.visor.llenar = self.v_llenar.get()
+        self.visor._dibujar()
+
+    def _alternar_ajustes(self) -> None:
+        """Muestra u oculta fuente, modelo, confianza, etc. (oculto = el video se ve mas grande)."""
+        self._ajustes_visibles = not self._ajustes_visibles
+        if self._ajustes_visibles:
+            self.ctl.grid()
+            self.b_ajustes.poner_texto("Ocultar ajustes")
+        else:
+            self.ctl.grid_remove()
+            self.b_ajustes.poner_texto("Mostrar ajustes")
     # ============================================================ acciones: deteccion
     def _al_cambiar_fuente(self, _e=None) -> None:
         texto = self.cb_fuente.get()
